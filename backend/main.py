@@ -1,3 +1,4 @@
+import os
 import json
 import logging
 
@@ -88,9 +89,6 @@ async def validation_exception_handler(
     exc: RequestValidationError
 ):
 
-    # Never return raw request input,
-    # passwords, tokens or validation context.
-
     return JSONResponse(
         status_code=422,
         content={
@@ -102,20 +100,37 @@ async def validation_exception_handler(
     )
 
 
-# CORS Configuration
+# =============================================
+# CORS CONFIGURATION - LOCAL AND PRODUCTION
+# =============================================
+
+default_origins = (
+    "http://localhost:5173,"
+    "http://127.0.0.1:5173,"
+    "https://phishguard-ai-v2-ten.vercel.app"
+)
+
+cors_origins = os.getenv(
+    "CORS_ORIGINS",
+    default_origins
+)
+
+allowed_origins = [
+    origin.strip().rstrip("/")
+    for origin in cors_origins.split(",")
+    if origin.strip()
+]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173"
-    ],
+    allow_origins=allowed_origins,
     allow_credentials=False,
     allow_methods=[
         "GET",
         "POST",
         "PUT",
-        "DELETE"
+        "DELETE",
+        "OPTIONS"
     ],
     allow_headers=[
         "Content-Type",
@@ -256,7 +271,6 @@ def scan_url(
 
         result["history_id"] = None
 
-
         # Retrieve User Privacy Settings
 
         settings = db.query(UserSettings).filter(
@@ -268,7 +282,6 @@ def scan_url(
             if settings is not None
             else False
         )
-
 
         # Save Scan Only When Enabled
 
