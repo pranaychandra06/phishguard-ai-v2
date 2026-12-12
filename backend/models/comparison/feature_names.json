@@ -1,0 +1,22 @@
+[
+    "url_length",
+    "domain_length",
+    "path_length",
+    "query_length",
+    "dot_count",
+    "hyphen_count",
+    "at_count",
+    "question_count",
+    "equal_count",
+    "underscore_count",
+    "percent_count",
+    "slash_count",
+    "digit_count",
+    "special_char_count",
+    "has_ip_address",
+    "uses_https",
+    "subdomain_count",
+    "suspicious_word_count",
+    "url_entropy",
+    "has_punycode"
+]

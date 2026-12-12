@@ -1,0 +1,19 @@
+{
+    "accuracy": 0.9959169928863072,
+    "precision": 0.9984774066797643,
+    "recall": 0.992045676361507,
+    "f1_score": 0.9952511504944679,
+    "total_urls": 235370,
+    "training_samples": 187856,
+    "testing_samples": 47514,
+    "confusion_matrix": [
+        [
+            20329,
+            163
+        ],
+        [
+            31,
+            26991
+        ]
+    ]
+}
